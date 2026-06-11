@@ -256,6 +256,13 @@ Since these are photographic in nature, with smooth colour gradients, anti-alias
 less evened out.  Thus, in contrast to the test black rectangles (*Test 1* & *Test 2*), rotated images show a very
 high degree of image similarity.
 
+The second last comparison is very poor (39.4%) because the base image has had a 'film simulation' applied to it.
+This results in a 'colur cast' which affects the grayscale levels and hence the AMOI, resulting in a low image
+similarity.
+
+The last comparison is with a black and white 'film simulation' applied to the base image.  This is very close to
+the internal grayscale conversion and, hence, gives a high degree of image similarity.
+
 </details>
 
 ## Set 2
