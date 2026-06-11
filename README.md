@@ -1,5 +1,6 @@
 # **ImageInertia**
-Misusing solid mechanics for image similarity
+
+Misusing solid mechanics for unsuccessful image similarity
 
 # Pre-requisites
 
@@ -128,10 +129,8 @@ Similarity = 99.8%
 
   where $ \theta $ is the angle of the x-axis measured positive counter clockwise from the centroidal x-axis
 
-  A key factor to remember is that the sum of moments of inertia about any two perpendicular axes in the 
+  A key factor to remember is that the sum of moments of inertia about any two perpendicular axes in the
   plane of the area is constant.
-
-</details>
 
 </details>
 
@@ -145,61 +144,234 @@ Similarity = 99.8%
 * calculate area moments of inertia (AMOI)
 * use AMOI to assess image similarity
 
-## Obvious restriction
+## Obvious limitation
+
+<details>
 
 Since this is treating an image as a solid, **any** image with the same AMOI will be considered
-identical.  This is analagous to solid mechanics where a square and a circle may have the same AMOI
-but are obviously different shapes.
+identical. This is analagous to solid mechanics where a square and a circle may have the same AMOI
+but are obviously different shapes. For example, consider the following two, very different images:
+
+<a href="images/set3/DSCF0641.JPG">
+  <img src="images/set3/DSCF0641.JPG" width="200">
+</a>
+
+<a href="images/set4/DSCF0682.JPG">
+  <img src="images/set4/DSCF0682.JPG" width="200"/>
+</a>
+
+```bash
+./ImageInertia.CLI './images/set3/DSCF0641.JPG' './images/set4/DSCF0682.JPG'
+File:  /home/trevorde/dev/ImageInertia/images/set3/DSCF0641.JPG
+Centroid:  [262, 276]
+Ix      :  2380776051
+Iy      :  2932527506
+Ixy     :  -95782508
+Ix+y    :  5313303557
+File:  /home/trevorde/dev/ImageInertia/images/set4/DSCF0682.JPG
+Centroid:  [248, 295]
+Ix      :  2878536216
+Iy      :  3399598466
+Ixy     :  -124951858" alt="drawing" width="200"/>
+Ix+y    :  6278134682
+Similarity = 84.6%
+```
+
+AMOI is a single number which has removed all information about spatial distribution of colours.
+
+This result is a *false positive*, so more sophisticated image similarity algorithms must be used to determine
+similarity.
+
+Ad hoc testing of obviously, visually different images has shown high levels (>75%) of similarity.
 
 </details>
 
-# Analysis
+</details>
+
+# Results & Analysis
 
 <details>
-<details>
+
+## Test 1
+
+  <details>
+
+| Base                                                                                    | Image                                                                                     | Result (%) |
+|-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|-----------:|
+| <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-45.png" title="test-01-block-45.png" width="200"/>   |       81.4 |
+| <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-45a.png" title="test-01-block-45a.png" width="200"/> |       82.4 |
+| <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-90.png" title="test-01-block-90.png" width="200"/>   |      100.0 |
+| <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-fh.png" title="test-01-block-fh.png" width="200"/>   |      100.0 |
+| <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-fv.png" title="test-01-block-fv.png" width="200"/>   |      100.0 |
+| <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-xlt.png" title="test-01-block-xlt.png" width="200"/> |      100.0 |
+
+</details>
+
+## Test 2
+
+  <details>
+
+| Base                                                                                                | Image                                                                                               | Result (%) |
+|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------:|
+| <img src="images/test2/test-02-multi-block-00.png" width="200" title="test-02-multi-block-00.png"/> | <img src="images/test2/test-02-multi-block-45.png" title="test-02-multi-block-45.png" width="200"/> |       90.3 |
+| <img src="images/test2/test-02-multi-block-00.png" width="200" title="test-02-multi-block-00.png"/> | <img src="images/test2/test-02-multi-block-90.png" title="test-02-multi-block-90.png" width="200"/> |      100.0 |
+| <img src="images/test2/test-02-multi-block-00.png" width="200" title="test-02-multi-block-00.png"/> | <img src="images/test2/test-02-multi-block-fh.png" title="test-02-multi-block-fh.png" width="200"/> |      100.0 |
+| <img src="images/test2/test-02-multi-block-00.png" width="200" title="test-02-multi-block-00.png"/> | <img src="images/test2/test-02-multi-block-fv.png" title="test-02-multi-block-fv.png" width="200"/> |      100.0 |
+
+</details>
+
+## Set 1
+
+  <details>
+
+| Base                                                                                   | Image                                                                                        | Result (%) |
+|----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-----------:|
+| <img src="images/set1/test-03-photo-00.png" width="200" title="test-03-photo-00.png"/> | <img src="images/set1/test-03-photo-45.png" title="test-03-photo-45.png" width="200"/>       |       99.8 |
+| <img src="images/set1/test-03-photo-00.png" width="200" title="test-03-photo-00.png"/> | <img src="images/set1/test-03-photo-90.png" title="test-03-photo-90.png" width="200"/>       |      100.0 |
+| <img src="images/set1/test-03-photo-00.png" width="200" title="test-03-photo-00.png"/> | <img src="images/set1/test-03-photo-fh.png" title="test-03-photo-fh.png" width="200"/>       |      100.0 |
+| <img src="images/set1/test-03-photo-00.png" width="200" title="test-03-photo-00.png"/> | <img src="images/set1/test-03-photo-fv.png" title="test-03-photo-fv.png" width="200"/>       |      100.0 |
+| <img src="images/set1/test-03-photo-00.png" width="200" title="test-03-photo-00.png"/> | <img src="images/set1/test-03-photo-film1.jpg" title="test-03-photo-film1.jpg" width="200"/> |       39.4 |
+| <img src="images/set1/test-03-photo-00.png" width="200" title="test-03-photo-00.png"/> | <img src="images/set1/test-03-photo-film2.jpg" title="test-03-photo-film2.jpg" width="200"/> |       94.3 |
+
+This is a scan of a circular beer coaster. The image has been cropped and the canvas resized (oversized) so that
+no pixels are lost when the image is rotated.
+
+</details>
+
+## Set 2
+
+  <details>
+
+| Base                                                                   | Image                                                                  | Result (%) |
+|------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
+| <img src="images/set2/DSCF0638.JPG" width="200" title="DSCF0638.JPG"/> | <img src="images/set2/DSCF0639.JPG" title="DSCF0639.JPG" width="200"/> |       99.9 |
+| <img src="images/set2/DSCF0638.JPG" width="200" title="DSCF0638.JPG"/> | <img src="images/set2/DSCF0640.JPG" title="DSCF0640.JPG" width="200"/> |       99.2 |
+
+</details>
+
+## Set 3
+
+  <details>
+
+| Base                                                                   | Image                                                                  | Result (%) |
+|------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
+| <img src="images/set3/DSCF0641.JPG" width="200" title="DSCF0641.JPG"/> | <img src="images/set3/DSCF0642.JPG" title="DSCF0642.JPG" width="200"/> |       93.5 |
+| <img src="images/set3/DSCF0641.JPG" width="200" title="DSCF0641.JPG"/> | <img src="images/set3/DSCF0643.JPG" title="DSCF0643.JPG" width="200"/> |       96.6 |
+| <img src="images/set3/DSCF0641.JPG" width="200" title="DSCF0641.JPG"/> | <img src="images/set3/DSCF0644.JPG" title="DSCF0644.JPG" width="200"/> |       88.9 |
+
+</details>
+
+## Set 4
+
+  <details>
+
+| Base                                                                   | Image                                                                  | Result (%) |
+|------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
+| <img src="images/set4/DSCF0682.JPG" width="200" title="DSCF0682.JPG"/> | <img src="images/set4/DSCF0683.JPG" title="DSCF0683.JPG" width="200"/> |       93.5 |
+| <img src="images/set4/DSCF0682.JPG" width="200" title="DSCF0682.JPG"/> | <img src="images/set4/DSCF0684.JPG" title="DSCF0684.JPG" width="200"/> |       90.7 |
+
+</details>
+
+## Set 5
+
+  <details>
+
+| Base                                                                   | Image                                                                  | Result (%) |
+|------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
+| <img src="images/set5/DSCF0685.JPG" width="200" title="DSCF0685.JPG"/> | <img src="images/set5/DSCF0686.JPG" title="DSCF0686.JPG" width="200"/> |       71.3 |
+| <img src="images/set5/DSCF0685.JPG" width="200" title="DSCF0685.JPG"/> | <img src="images/set5/DSCF0687.JPG" title="DSCF0687.JPG" width="200"/> |       90.1 |
+| <img src="images/set5/DSCF0685.JPG" width="200" title="DSCF0685.JPG"/> | <img src="images/set5/DSCF0688.JPG" title="DSCF0688.JPG" width="200"/> |       93.4 |
+| <img src="images/set5/DSCF0685.JPG" width="200" title="DSCF0685.JPG"/> | <img src="images/set5/DSCF0689.JPG" title="DSCF0689.JPG" width="200"/> |       93.4 |
+
+</details>
+
+## Set 6
+
+  <details>
+
+| Base                                                                                       | Image                                                                                      | Result (%) |
+|--------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|-----------:|
+| <img src="images/set6/DSCF0685-autolevel.JPG" width="200" title="DSCF0685-autolevel.JPG"/> | <img src="images/set6/DSCF0686-autolevel.JPG" title="DSCF0686-autolevel.JPG" width="200"/> |       90.6 |
+| <img src="images/set6/DSCF0685-autolevel.JPG" width="200" title="DSCF0685-autolevel.JPG"/> | <img src="images/set6/DSCF0687-autolevel.JPG" title="DSCF0687-autolevel.JPG" width="200"/> |       97.7 |
+| <img src="images/set6/DSCF0685-autolevel.JPG" width="200" title="DSCF0685-autolevel.JPG"/> | <img src="images/set6/DSCF0688-autolevel.JPG" title="DSCF0688-autolevel.JPG" width="200"/> |       99.5 |
+| <img src="images/set6/DSCF0685-autolevel.JPG" width="200" title="DSCF0685-autolevel.JPG"/> | <img src="images/set6/DSCF0689-autolevel.JPG" title="DSCF0689-autolevel.JPG" width="200"/> |       99.1 |
+
+</details>
+
+## Set 7
+
+  <details>
+
+| Base                                                                   | Image                                                                  | Result (%) |
+|------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
+| <img src="images/set7/IMG_4465.JPG" width="200" title="IMG_4465.JPG"/> | <img src="images/set7/IMG_4469.JPG" title="IMG_4469.JPG" width="200"/> |       91.3 |
+
+</details>
+
+## Set 8
+
+  <details>
+
+| Base                                                                   | Image                                                                  | Result (%) |
+|------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
+| <img src="images/set8/DSCF0671.JPG" width="200" title="DSCF0671.JPG"/> | <img src="images/set8/DSCF0672.JPG" title="DSCF0672.JPG" width="200"/> |       94.5 |
+| <img src="images/set8/DSCF0671.JPG" width="200" title="DSCF0671.JPG"/> | <img src="images/set8/DSCF0673.JPG" title="DSCF0673.JPG" width="200"/> |       96.1 |
+| <img src="images/set8/DSCF0671.JPG" width="200" title="DSCF0671.JPG"/> | <img src="images/set8/DSCF0674.JPG" title="DSCF0674.JPG" width="200"/> |       94.4 |
+| <img src="images/set8/DSCF0671.JPG" width="200" title="DSCF0671.JPG"/> | <img src="images/set8/DSCF0675.JPG" title="DSCF0675.JPG" width="200"/> |       87.5 |
+| <img src="images/set8/DSCF0671.JPG" width="200" title="DSCF0671.JPG"/> | <img src="images/set8/DSCF0676.JPG" title="DSCF0676.JPG" width="200"/> |       91.8 |
+| <img src="images/set8/DSCF0671.JPG" width="200" title="DSCF0671.JPG"/> | <img src="images/set8/DSCF0677.JPG" title="DSCF0677.JPG" width="200"/> |       85.5 |
+
+</details>
+
+</details>
 
 # Conclusions
 
 <details>
-<details>
+</details>
 
 # Further Work
 
 <details>
 
-* investigate *ImageSharp* `AutoLevel` settings
-* test other resizing algorithms in *Pinta*, *Paint.NET*, et al
-* test real world images to find similar AMOI in very different images
+If someone thinks there is merit in continuing with this method, then the following areas may be interesting to explore:
 
-<details>
+* restrict calculation of AMOI to a central circle
+  * to mitigate pixels lost/clipped during rotation
+* investigate *ImageSharp* `AutoLevel` settings
+    * this is thought to be a second order effect
+* test other resizing/rotating algorithms in *XnView*, *Pinta*, *Paint.NET*, et al
+    * this is thought to be a second order effect
+
+</details>
 
 # Useful links
 
 <details>
 
 * [Xnview](https://www.xnview.com/en/)
-  * super useful image management
-  * includes a range of film simulations
+    * super useful image management
+    * includes a range of film simulations
 * [Digikam](https://www.digikam.org/)
-  * image management
+    * image management
 * [Paint.NET](Paint.NET)
-  * painting and image manipulation
+    * painting and image manipulation
 * [Pinta](https://pinta-project.com/)
-  * painting and image manipulation
+    * painting and image manipulation
 * [ImageMagick](https://imagemagick.org/)
-  * image manipulation
+    * image manipulation
 * [Fred's ImageMagick Scripts](https://www.fmwconcepts.com/imagemagick/index.php)
-  * useful ImageMagick scripts
+    * useful ImageMagick scripts
 * [ImageSharp](https://github.com/SixLabors/ImageSharp)
-  * pure C# code to manipulate raster images
+    * pure C# code to manipulate raster images
 
-<details>
+</details>
 
 # Acknowledgements
 
 <details>
 
 * [Geometric Properties of Shapes](https://www.ae.msstate.edu/vlsm/shape/)
-  * great refresher on solid mechanics
+    * great refresher on solid mechanics
 
-<details>
+</details>
