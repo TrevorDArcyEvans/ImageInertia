@@ -81,6 +81,8 @@ Similarity = 99.8%
 
 # Background
 
+<details>
+
 ## Image Similarity
 
 <details>
@@ -111,7 +113,7 @@ Similarity = 99.8%
 
   The formula is just provided for completeness.
 
-* [Area Moments of Inertia](https://www.ae.msstate.edu/vlsm/shape/area_moments_of_inertia/amoi.htm)
+* [Area Moments of Inertia (AMOI)](https://www.ae.msstate.edu/vlsm/shape/area_moments_of_inertia/amoi.htm)
 
   I<sub>x</sub> $= \int_A y^2 dA$
 
@@ -131,6 +133,8 @@ Similarity = 99.8%
 
   A key factor to remember is that the sum of moments of inertia about any two perpendicular axes in the
   plane of the area is constant.
+
+</details>
 
 </details>
 
@@ -196,6 +200,8 @@ Ad hoc testing of obviously, visually different images has shown high levels (>7
 
   <details>
 
+A simple black rectangle for initial testing and development.
+
 | Base                                                                                    | Image                                                                                     | Result (%) |
 |-----------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|-----------:|
 | <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-45.png" title="test-01-block-45.png" width="200"/>   |       81.4 |
@@ -205,11 +211,20 @@ Ad hoc testing of obviously, visually different images has shown high levels (>7
 | <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-fv.png" title="test-01-block-fv.png" width="200"/>   |      100.0 |
 | <img src="images/test1/test-01-block-00.png" width="200" title="test-01-block-00.png"/> | <img src="images/test1/test-01-block-xlt.png" title="test-01-block-xlt.png" width="200"/> |      100.0 |
 
+The first comparison is the base image compared to a copy rotated through 45 degrees.  This shows lower similarity
+due to anti-aliasing when rotating in the *Pinta*.
+
+The second comparison is again the base image comparted to a copy rotated through 45 degrees.  However, the rotated
+image has had the anti-aliasing manually removed.  There is a slight improvement in image similarity which indicates
+that anti-aliasing is a second order effect.
+
 </details>
 
 ## Test 2
 
   <details>
+
+Similar to *Test 1* set but with multiple black rectangles for initial testing and development.
 
 | Base                                                                                                | Image                                                                                               | Result (%) |
 |-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------:|
@@ -218,11 +233,15 @@ Ad hoc testing of obviously, visually different images has shown high levels (>7
 | <img src="images/test2/test-02-multi-block-00.png" width="200" title="test-02-multi-block-00.png"/> | <img src="images/test2/test-02-multi-block-fh.png" title="test-02-multi-block-fh.png" width="200"/> |      100.0 |
 | <img src="images/test2/test-02-multi-block-00.png" width="200" title="test-02-multi-block-00.png"/> | <img src="images/test2/test-02-multi-block-fv.png" title="test-02-multi-block-fv.png" width="200"/> |      100.0 |
 
+Similar comments apply to anti-aliasing in image rotation affecting image similarity.
 </details>
 
 ## Set 1
 
   <details>
+
+This is a scan of a circular beer coaster. The image has been cropped and the canvas resized (oversized) so that
+no pixels are lost when the image is rotated.
 
 | Base                                                                                   | Image                                                                                        | Result (%) |
 |----------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|-----------:|
@@ -233,14 +252,17 @@ Ad hoc testing of obviously, visually different images has shown high levels (>7
 | <img src="images/set1/test-03-photo-00.png" width="200" title="test-03-photo-00.png"/> | <img src="images/set1/test-03-photo-film1.jpg" title="test-03-photo-film1.jpg" width="200"/> |       39.4 |
 | <img src="images/set1/test-03-photo-00.png" width="200" title="test-03-photo-00.png"/> | <img src="images/set1/test-03-photo-film2.jpg" title="test-03-photo-film2.jpg" width="200"/> |       94.3 |
 
-This is a scan of a circular beer coaster. The image has been cropped and the canvas resized (oversized) so that
-no pixels are lost when the image is rotated.
+Since these are photographic in nature, with smooth colour gradients, anti-aliasing during image rotation is more or
+less evened out.  Thus, in contrast to the test black rectangles (*Test 1* & *Test 2*), rotated images show a very
+high degree of image similarity.
 
 </details>
 
 ## Set 2
 
   <details>
+
+Neon figures in a shop display
 
 | Base                                                                   | Image                                                                  | Result (%) |
 |------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
@@ -253,17 +275,24 @@ no pixels are lost when the image is rotated.
 
   <details>
 
+Consecutive frames from a street scene
+
 | Base                                                                   | Image                                                                  | Result (%) |
 |------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
 | <img src="images/set3/DSCF0641.JPG" width="200" title="DSCF0641.JPG"/> | <img src="images/set3/DSCF0642.JPG" title="DSCF0642.JPG" width="200"/> |       93.5 |
 | <img src="images/set3/DSCF0641.JPG" width="200" title="DSCF0641.JPG"/> | <img src="images/set3/DSCF0643.JPG" title="DSCF0643.JPG" width="200"/> |       96.6 |
 | <img src="images/set3/DSCF0641.JPG" width="200" title="DSCF0641.JPG"/> | <img src="images/set3/DSCF0644.JPG" title="DSCF0644.JPG" width="200"/> |       88.9 |
 
+Most of the 'weight' in the images is probably coming from the building in the background.  People in the foreground 
+do not seem to have a great influence on image similarity.
+
 </details>
 
 ## Set 4
 
   <details>
+
+Candid portraits of my wife
 
 | Base                                                                   | Image                                                                  | Result (%) |
 |------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
@@ -276,6 +305,8 @@ no pixels are lost when the image is rotated.
 
   <details>
 
+Consecutive frames in a beer garden
+
 | Base                                                                   | Image                                                                  | Result (%) |
 |------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
 | <img src="images/set5/DSCF0685.JPG" width="200" title="DSCF0685.JPG"/> | <img src="images/set5/DSCF0686.JPG" title="DSCF0686.JPG" width="200"/> |       71.3 |
@@ -283,11 +314,15 @@ no pixels are lost when the image is rotated.
 | <img src="images/set5/DSCF0685.JPG" width="200" title="DSCF0685.JPG"/> | <img src="images/set5/DSCF0688.JPG" title="DSCF0688.JPG" width="200"/> |       93.4 |
 | <img src="images/set5/DSCF0685.JPG" width="200" title="DSCF0685.JPG"/> | <img src="images/set5/DSCF0689.JPG" title="DSCF0689.JPG" width="200"/> |       93.4 |
 
+The first comparison shows low image similarity due to the other image having been lightened
+
 </details>
 
 ## Set 6
 
   <details>
+
+Consecutive frames in a beer garden
 
 | Base                                                                                       | Image                                                                                      | Result (%) |
 |--------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|-----------:|
@@ -296,21 +331,31 @@ no pixels are lost when the image is rotated.
 | <img src="images/set6/DSCF0685-autolevel.JPG" width="200" title="DSCF0685-autolevel.JPG"/> | <img src="images/set6/DSCF0688-autolevel.JPG" title="DSCF0688-autolevel.JPG" width="200"/> |       99.5 |
 | <img src="images/set6/DSCF0685-autolevel.JPG" width="200" title="DSCF0685-autolevel.JPG"/> | <img src="images/set6/DSCF0689-autolevel.JPG" title="DSCF0689-autolevel.JPG" width="200"/> |       99.1 |
 
+All images have had their lightness normalised with *AutoLevel* and show better image similarity.  This shows that
+changing the exposure of an image will throw off image similarity.  This can be mitigated by normalising the lightness
+of each pair of images.
+
 </details>
 
 ## Set 7
 
   <details>
 
+A golf umbrella cropped from separate images
+
 | Base                                                                   | Image                                                                  | Result (%) |
 |------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
 | <img src="images/set7/IMG_4465.JPG" width="200" title="IMG_4465.JPG"/> | <img src="images/set7/IMG_4469.JPG" title="IMG_4469.JPG" width="200"/> |       91.3 |
+
+As expected, the images show a good degree of similarity.
 
 </details>
 
 ## Set 8
 
   <details>
+
+Consecutive frames from a seaside scene.  The images have been straightened and cropped.
 
 | Base                                                                   | Image                                                                  | Result (%) |
 |------------------------------------------------------------------------|------------------------------------------------------------------------|-----------:|
@@ -321,6 +366,9 @@ no pixels are lost when the image is rotated.
 | <img src="images/set8/DSCF0671.JPG" width="200" title="DSCF0671.JPG"/> | <img src="images/set8/DSCF0676.JPG" title="DSCF0676.JPG" width="200"/> |       91.8 |
 | <img src="images/set8/DSCF0671.JPG" width="200" title="DSCF0671.JPG"/> | <img src="images/set8/DSCF0677.JPG" title="DSCF0677.JPG" width="200"/> |       85.5 |
 
+There is a reasonable degree of image similarity when each image is compared to the base image.
+However, frame to frame similarity is much higher.
+
 </details>
 
 </details>
@@ -328,6 +376,11 @@ no pixels are lost when the image is rotated.
 # Conclusions
 
 <details>
+
+As pointed out above, this method can quite easily give false positive results ie high degree of image similarity
+indicated for obviously different images.  In light of this, it cannot be recommended as a robust method for
+assessing image similarity.
+
 </details>
 
 # Further Work
